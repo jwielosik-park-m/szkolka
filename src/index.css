@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Recharts przyjmuje kolory jako atrybuty SVG, nie klasy. Wartości pochodzą z tokenów. */
+  :root {
+    --chart-series: theme('colors.leaf.600');
+    --chart-comparison: theme('colors.line.strong');
+    --chart-grid: theme('colors.line.DEFAULT');
+    --chart-hover: theme('colors.sunken');
+    --chart-text: theme('colors.ink.muted');
+    --chart-surface: theme('colors.surface');
+  }
+
+  body {
+    @apply bg-canvas font-sans text-base text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-leaf-600;
+  }
+}
