@@ -27,6 +27,20 @@ Aplikacja działa pod adresem, który wypisze Vite, zwykle http://localhost:5173
 
 Serwer produkcyjny musi odsyłać `index.html` dla każdego adresu, bo trasy obsługuje przeglądarka.
 
+## Wdrożenie na GitHub Pages
+
+Każdy push na `main` uruchamia `.github/workflows/deploy.yml`: sprawdza kod (`npm run check`)
+i publikuje stronę pod adresem https://jwielosik-park-m.github.io/szkolka/.
+
+Jednorazowo włącz Pages: **Settings → Pages → Source: GitHub Actions**.
+
+- Ścieżka `/szkolka/` pochodzi ze zmiennej `BASE_PATH` w workflow. Przy innej nazwie repozytorium
+  lub własnej domenie zmień ją tam.
+- `scripts/spa-fallback.mjs` kopiuje `index.html` do `404.html`, dzięki czemu odświeżenie
+  podstrony, np. `/szkolka/rosliny`, działa.
+- Strona jest publiczna, a logowanie to atrapa. Dane są przykładowe, więc nic poufnego nie wycieka,
+  ale nie wpisuj tam prawdziwych danych.
+
 ## Struktura
 
 ```

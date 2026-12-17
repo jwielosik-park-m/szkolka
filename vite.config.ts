@@ -3,6 +3,8 @@ import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
+  // Lokalnie aplikacja stoi w korzeniu. Wdrożenie na GitHub Pages ustawia BASE_PATH=/szkolka/.
+  base: process.env.BASE_PATH ?? '/',
   plugins: [react()],
   resolve: {
     alias: {

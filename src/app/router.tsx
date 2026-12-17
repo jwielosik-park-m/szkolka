@@ -6,6 +6,9 @@ import { NotFoundPage } from './NotFoundPage'
 import { RouteErrorPage } from './RouteErrorPage'
 import { RouteLoadingBar } from './RouteLoadingBar'
 
+// Vite podaje ścieżkę bazową ze slashem na końcu, a router oczekuje jej bez niego.
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
+
 /** Strony ładują się leniwie, więc np. biblioteka wykresów nie obciąża startu aplikacji. */
 export const router = createBrowserRouter([
   {
@@ -76,4 +79,4 @@ export const router = createBrowserRouter([
       },
     ],
   },
-])
+], { basename })

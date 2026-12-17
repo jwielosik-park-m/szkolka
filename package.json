@@ -9,7 +9,7 @@
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
     "test:watch": "vitest",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/spa-fallback.mjs",
     "preview": "vite preview",
     "check": "npm run typecheck && npm run lint && npm run test && npm run build"
   },
