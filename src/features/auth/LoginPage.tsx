@@ -1,7 +1,6 @@
 import { Navigate, useLocation } from 'react-router'
 import { Brand } from '@/components/Brand'
 import { LoginForm } from './components/LoginForm'
-import { NurseryPlan } from './components/NurseryPlan'
 import { useAuth } from './useAuth'
 
 /** Adres, z którego przekierował RequireAuth. Stan nawigacji jest nietypowany, stąd sprawdzenie. */
@@ -24,7 +23,11 @@ export function LoginPage() {
     <main className="flex min-h-dvh flex-col bg-surface lg:flex-row">
       <title>Logowanie | Park-M</title>
       <div className="relative h-32 shrink-0 bg-leaf-900 sm:h-44 lg:order-last lg:h-auto lg:flex-1">
-        <NurseryPlan className="absolute inset-0 size-full" />
+        <img
+          src={`${import.meta.env.BASE_URL}lisc-tlo.jpg`}
+          alt=""
+          className="absolute inset-0 size-full object-cover"
+        />
       </div>
       <div className="flex flex-1 flex-col gap-10 px-5 py-8 sm:px-12 lg:w-[32rem] lg:flex-none lg:py-12">
         <Brand large />
