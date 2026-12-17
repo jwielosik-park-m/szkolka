@@ -27,8 +27,8 @@ export function LoginPage() {
         <NurseryPlan className="absolute inset-0 size-full" />
       </div>
       <div className="flex flex-1 flex-col gap-10 px-5 py-8 sm:px-12 lg:w-[32rem] lg:flex-none lg:py-12">
-        <Brand />
-        <div className="flex w-full max-w-sm flex-col gap-8 lg:my-auto">
+        <Brand large />
+        <div className="flex w-full max-w-sm flex-col gap-8 self-center lg:my-auto">
           <div className="flex flex-col gap-2">
             <h1 className="text-3xl">Zaloguj się</h1>
             <p className="text-ink-muted">
