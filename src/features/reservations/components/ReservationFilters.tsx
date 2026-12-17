@@ -26,6 +26,7 @@ export function ReservationFilters({ filters }: { filters: ReservationFiltersSta
       />
       <FilterSelect
         label="Klient"
+        searchable
         emptyLabel="Wszyscy"
         options={(customers.data ?? []).map(({ id, name }) => ({ value: id, label: name }))}
         value={params.customerId}
@@ -33,6 +34,7 @@ export function ReservationFilters({ filters }: { filters: ReservationFiltersSta
       />
       <FilterSelect
         label="Handlowiec"
+        searchable
         emptyLabel="Wszyscy"
         options={(salespeople.data ?? []).map(({ id, firstName, lastName }) => ({
           value: id,

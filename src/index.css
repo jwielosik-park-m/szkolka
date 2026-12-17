@@ -3,6 +3,16 @@
 @tailwind utilities;
 
 @layer base {
+  /* Kolory ustawiane ręcznie. Tu je zmieniasz, a reszta aplikacji idzie za nimi. */
+  :root {
+    --color-page: #dde3d5;
+    --color-button: #2cae66;
+    /* Odcienie przycisku po najechaniu i naciśnięciu, ciemniejsze od głównego. */
+    --color-button-hover: #249657;
+    --color-button-active: #1d7a46;
+    --color-location-hover: #b2e797;
+  }
+
   /* Recharts przyjmuje kolory jako atrybuty SVG, nie klasy. Wartości pochodzą z tokenów. */
   :root {
     --chart-series: theme('colors.leaf.600');
@@ -11,6 +21,24 @@
     --chart-hover: theme('colors.sunken');
     --chart-text: theme('colors.ink.muted');
     --chart-surface: theme('colors.surface');
+  }
+
+  /* Kolor natywnych elementów przeglądarki: kalendarza w polach dat i list rozwijanych. */
+  html {
+    /* Bez stałego schematu przeglądarka może malować kalendarz i listę w kolorach systemu. */
+    color-scheme: light;
+    accent-color: var(--color-button);
+  }
+
+  input,
+  select,
+  textarea {
+    accent-color: var(--color-button);
+  }
+
+  option:checked {
+    background-color: var(--color-button);
+    color: #fff;
   }
 
   body {
@@ -26,5 +54,86 @@
 
   :focus-visible {
     @apply outline outline-2 outline-offset-2 outline-leaf-600;
+  }
+}
+
+@layer components {
+  /* Główny przycisk. Używa go buttonStyles('primary'). */
+  .btn-primary {
+    background-color: var(--color-button);
+  }
+  .btn-primary:hover {
+    background-color: var(--color-button-hover);
+  }
+  .btn-primary:active {
+    background-color: var(--color-button-active);
+  }
+
+  /* Pozycje menu bocznego i przycisk zwijania. Aktywna pozycja ma aria-current="page". */
+  .nav-link:hover:not([aria-current='page']) {
+    background-color: var(--color-location-hover);
+    color: theme('colors.ink.DEFAULT');
+  }
+  /* Tło aktywnej pozycji, narysowane jako etykieta szkółkarska. */
+  .nav-tag {
+    background-color: var(--color-button);
+  }
+
+  /* Lista rozwijana (ui/Select). Strzałkę rysuje komponent, więc natywną wyłączamy. */
+  .app-select {
+    appearance: none;
+  }
+  /* Chrome i Edge pozwalają stylować rozwiniętą listę. Inne przeglądarki zostają przy natywnej. */
+  @supports (appearance: base-select) {
+    .app-select,
+    .app-select::picker(select) {
+      appearance: base-select;
+    }
+    /* W tym trybie tekst wybranej opcji domyślnie ląduje u góry pola. */
+    .app-select {
+      display: flex;
+      align-items: center;
+    }
+    .app-select::picker-icon {
+      display: none;
+    }
+    .app-select::picker(select) {
+      padding: 0.25rem;
+      border: 1px solid theme('colors.line.strong');
+      border-radius: theme('borderRadius.control');
+      background-color: theme('colors.surface');
+      box-shadow: theme('boxShadow.overlay');
+    }
+    .app-select option {
+      padding: 0.5rem 0.75rem;
+      border-radius: theme('borderRadius.control');
+      color: theme('colors.ink.DEFAULT');
+    }
+    .app-select option::checkmark {
+      display: none;
+    }
+    .app-select option:hover,
+    .app-select option:focus-visible {
+      background-color: var(--color-location-hover);
+    }
+    .app-select option:checked {
+      background-color: var(--color-button);
+      color: #fff;
+    }
+  }
+
+  /* Opcje listy z wyszukiwaniem (ui/Combobox). Wybrana opcja wygrywa z podświetleniem. */
+  .combo-option:hover,
+  .combo-option[data-active='true'] {
+    background-color: var(--color-location-hover);
+  }
+  .combo-option[aria-selected='true'] {
+    background-color: var(--color-button);
+    color: #fff;
+  }
+
+  /* Nagłówek kwatery, pola lub tunelu na stronie Magazyn. */
+  .location-summary:hover {
+    background-color: var(--color-location-hover);
   }
 }

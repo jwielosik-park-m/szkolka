@@ -27,7 +27,7 @@ interface NavItemProps {
   onNavigate?: () => void
 }
 
-function NavItem({ item: { to, label, icon: Icon }, collapsed, onNavigate }: NavItemProps) {
+function NavItem({ item: { to, label, icon }, collapsed, onNavigate }: NavItemProps) {
   return (
     <NavLink
       to={to}
@@ -36,15 +36,23 @@ function NavItem({ item: { to, label, icon: Icon }, collapsed, onNavigate }: Nav
       title={collapsed ? label : undefined}
       className={({ isActive }) =>
         cn(
-          'relative flex h-11 items-center gap-3 rounded-control px-3.5 font-semibold transition-colors',
-          isActive ? 'text-white' : 'text-ink-muted hover:bg-sunken hover:text-ink',
+          'nav-link relative flex h-11 items-center gap-3 rounded-control px-3.5 font-semibold transition-colors',
+          isActive ? 'text-white' : 'text-ink-muted',
         )
       }
     >
       {({ isActive }) => (
         <>
           {isActive && <ActiveTag withHole={!collapsed} />}
-          <Icon aria-hidden className="relative size-5 shrink-0" strokeWidth={1.9} />
+          {/* Ikony mają własne zielone kolory, więc na zielonym tle aktywnej pozycji leżą na jasnej podkładce. */}
+          <img
+            src={`${import.meta.env.BASE_URL}${icon}.svg`}
+            alt=""
+            className={cn(
+              'relative size-8 shrink-0 rounded-control p-1',
+              isActive && 'bg-surface',
+            )}
+          />
           <span className={collapsed ? 'sr-only' : 'relative'}>{label}</span>
         </>
       )}
@@ -55,7 +63,7 @@ function NavItem({ item: { to, label, icon: Icon }, collapsed, onNavigate }: Nav
 /** Tło aktywnej pozycji w kształcie etykiety szkółkarskiej z dziurką na drut. */
 function ActiveTag({ withHole }: { withHole: boolean }) {
   return (
-    <span aria-hidden className="clip-tag absolute inset-0 rounded-l-control bg-leaf-600">
+    <span aria-hidden className="nav-tag clip-tag absolute inset-0 rounded-l-control">
       {withHole && (
         <span className="absolute right-3 top-1/2 size-2.5 -translate-y-1/2 rounded-full bg-canvas" />
       )}

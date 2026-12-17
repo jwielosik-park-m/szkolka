@@ -18,7 +18,7 @@ export function Select({ options, emptyLabel, className, ...props }: SelectProps
     <span className={cn('relative block', className)}>
       <select
         className={cn(
-          'h-11 w-full cursor-pointer appearance-none truncate rounded-control border border-line-strong bg-surface pl-3 pr-9 text-base text-ink',
+          'app-select h-11 w-full cursor-pointer truncate rounded-control border border-line-strong bg-surface pl-3 pr-9 text-base text-ink',
           'aria-[invalid=true]:border-out',
         )}
         {...props}

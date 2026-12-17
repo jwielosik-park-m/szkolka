@@ -27,7 +27,7 @@ export function Sidebar() {
         onClick={toggle}
         aria-expanded={!collapsed}
         title={collapsed ? toggleLabel : undefined}
-        className="mt-auto flex h-11 shrink-0 items-center gap-3 rounded-control px-3.5 text-sm text-ink-muted hover:bg-sunken hover:text-ink"
+        className="nav-link mt-auto flex h-11 shrink-0 items-center gap-3 rounded-control px-3.5 text-sm text-ink-muted transition-colors"
       >
         <ToggleIcon aria-hidden className="size-5 shrink-0" strokeWidth={1.9} />
         <span className={collapsed ? 'sr-only' : 'whitespace-nowrap'}>{toggleLabel}</span>

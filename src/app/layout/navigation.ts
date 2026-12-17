@@ -1,24 +1,15 @@
-import {
-  ChartColumn,
-  ClipboardList,
-  LayoutDashboard,
-  Trees,
-  Users,
-  Warehouse,
-  type LucideIcon,
-} from 'lucide-react'
-
 export interface NavigationItem {
   to: string
   label: string
-  icon: LucideIcon
+  /** Nazwa pliku z katalogu public, bez rozszerzenia. */
+  icon: string
 }
 
 export const NAVIGATION: NavigationItem[] = [
-  { to: '/', label: 'Pulpit', icon: LayoutDashboard },
-  { to: '/rosliny', label: 'Rośliny', icon: Trees },
-  { to: '/magazyn', label: 'Magazyn', icon: Warehouse },
-  { to: '/rezerwacje', label: 'Rezerwacje', icon: ClipboardList },
-  { to: '/raporty', label: 'Raporty', icon: ChartColumn },
-  { to: '/uzytkownicy', label: 'Użytkownicy', icon: Users },
+  { to: '/', label: 'Pulpit', icon: 'pulpit' },
+  { to: '/rosliny', label: 'Rośliny', icon: 'rosliny' },
+  { to: '/magazyn', label: 'Magazyn', icon: 'magazyn' },
+  { to: '/rezerwacje', label: 'Rezerwacje', icon: 'rezerwacje' },
+  { to: '/raporty', label: 'Raporty', icon: 'raporty' },
+  { to: '/uzytkownicy', label: 'Użytkownicy', icon: 'uzytkownicy' },
 ]

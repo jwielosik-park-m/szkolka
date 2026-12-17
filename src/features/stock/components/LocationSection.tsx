@@ -50,7 +50,7 @@ export function LocationSection({ stock, defaultOpen }: LocationSectionProps) {
 
   return (
     <details open={defaultOpen} className="group rounded-card border border-line bg-surface">
-      <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-5 gap-y-3 rounded-card p-4 hover:bg-leaf-50 [&::-webkit-details-marker]:hidden">
+      <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-5 gap-y-3 rounded-card p-4 location-summary [&::-webkit-details-marker]:hidden">
         <span className="flex min-w-0 flex-1 basis-52 items-center gap-2">
           <ChevronRight
             aria-hidden

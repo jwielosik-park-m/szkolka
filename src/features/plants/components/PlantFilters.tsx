@@ -55,6 +55,7 @@ export function PlantFilters({ filters }: { filters: PlantFiltersState }) {
       />
       <FilterSelect
         label="Lokalizacja"
+        searchable
         emptyLabel="Wszystkie"
         options={locationOptions}
         value={params.locationId}

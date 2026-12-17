@@ -6,8 +6,8 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Tła: ciepła szarość kamienia i włókniny, nie krem.
-        canvas: '#edece7',
+        // Tło strony. Kolor jest w index.css (--color-page), żeby zmieniać go w jednym miejscu.
+        canvas: 'var(--color-page)',
         surface: '#fbfaf8',
         sunken: '#e4e2db',
         line: { DEFAULT: '#d5d2c8', strong: '#8f8c80' },
